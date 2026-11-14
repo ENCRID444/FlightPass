@@ -8,18 +8,10 @@ public class MainApp {
         Scanner input = new Scanner(System.in);
         FlightPassManager sistemPenerbangan = new FlightPassManager();
         
-        // Memanggil fasilitas Composition
         sistemPenerbangan.bukaSistem();
 
-        // Inisialisasi Data Awal (Aggregation Member)
-        sistemPenerbangan.tambahMember(new Member("MEM01", "Budi Santoso"));
-        sistemPenerbangan.tambahMember(new Member("MEM02", "Siti Aminah"));
-        sistemPenerbangan.tambahMember(new Member("MEM03", "Andi Sultan"));
-
-        // Inisialisasi Data Awal (Koleksi Tiket)
-        sistemPenerbangan.tambahEntryTiket(new TiketEkonomi("ECO01", "Budi Santoso", "CGK - DPS", 850000, 5));
-        sistemPenerbangan.tambahEntryTiket(new TiketBisnis("BIZ01", "Siti Aminah", "CGK - SUB", 2500000, true));
-        sistemPenerbangan.tambahEntryTiket(new TiketFirstClass("FST01", "Andi Sultan", "CGK - SIN", 8000000, "B 1 VIP"));
+        // DEMO DESERIALIZATION: Memuat data secara otomatis dari file .dat di awal program berjalan
+        sistemPenerbangan.muatDataDariFile();
 
         boolean aplikasiJalan = true;
 
@@ -28,11 +20,11 @@ public class MainApp {
             System.out.println("1. Entry Tiket Baru");
             System.out.println("2. Tampilkan Seluruh Manifest");
             System.out.println("3. Terapkan Diskon Khusus");
-            System.out.println("4. Cari Tiket Boarding");
-            System.out.println("5. Kelola Member Maskapai");
-            System.out.println("6. Layanan Priority Boarding (Demo Association)");
-            System.out.println("0. Keluar");
-            System.out.print("Pilih Menu (0-6): ");
+            System.out.println("4. Kelola Member Maskapai");
+            System.out.println("5. Layanan Priority Boarding");
+            System.out.println("6. Baca File Log Boarding (Demo File I/O Teks)");
+            System.out.println("7. Simpan & Keluar");
+            System.out.print("Pilih Menu (1-7): ");
 
             try {
                 int pilihan = input.nextInt();
@@ -86,11 +78,6 @@ public class MainApp {
                         }
                     }
                     case 4 -> {
-                        System.out.print("Masukkan Kode Booking: ");
-                        Tiket t = sistemPenerbangan.cariTiket(input.nextLine());
-                        System.out.println("Tiket Ditemukan: " + t.getNamaPenumpang() + " (" + t.getRute() + ")");
-                    }
-                    case 5 -> {
                         System.out.println("\n-- Kelola Member --");
                         System.out.println("1. Tambah Member");
                         System.out.println("2. Cari Member");
@@ -111,7 +98,7 @@ public class MainApp {
                             sistemPenerbangan.lihatSemuaMember();
                         }
                     }
-                    case 6 -> {
+                    case 5 -> {
                         System.out.println("\n-- Simulasi Layanan Priority Boarding (Asosiasi) --");
                         System.out.print("Masukkan ID Member: ");
                         String inputId = input.nextLine();
@@ -124,23 +111,28 @@ public class MainApp {
                             System.out.println("Gagal: Belum ada tiket di sistem.");
                         } else {
                             sistemPenerbangan.tampilkanSemuaManifest();
-                            System.out.print("Pilih Nomor Tiket dari daftar (1-" + sistemPenerbangan.getJumlahTiket() + "): ");
+                            System.out.print("Pilih Nomor Tiket dari daftar: ");
                             int noTiket = input.nextInt() - 1;
                             input.nextLine();
                             
                             if (noTiket >= 0 && noTiket < sistemPenerbangan.getJumlahTiket()) {
                                 Tiket itemTiket = sistemPenerbangan.getTiketInt(noTiket);
-                                
-                                // Memanggil Relasi Asosiasi antar objek
                                 LayananBoarding.prosesBoardingMember(peminjam, itemTiket);
                             } else {
                                 System.out.println("Nomor tiket tidak valid!");
                             }
                         }
                     }
-                    case 0 -> {
+                    case 6 -> {
+                        // DEMO MEMBACA FILE TEKS
+                        sistemPenerbangan.bacaLogBoarding();
+                    }
+                    case 7 -> {
+                        System.out.println("Menyimpan sesi ke database internal...");
+                        // DEMO SERIALIZATION: Membekukan seluruh data memori ke file sebelum keluar
+                        sistemPenerbangan.simpanDataKeFile();
+                        System.out.println("Terima kasih telah menggunakan FlightPass!");
                         aplikasiJalan = false;
-                        System.out.println("Menutup sistem. Terima kasih!");
                     }
                     default -> System.out.println("Pilihan tidak valid.");
                 }

@@ -1,6 +1,10 @@
 package com.mycompany.flightpass;
 
-public class Member {
+import java.io.Serializable; // Tambahan Modul 11
+
+public class Member implements Serializable {
+    private static final long serialVersionUID = 1L;
+    
     private String idMember;
     private String nama;
 

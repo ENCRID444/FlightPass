@@ -1,12 +1,16 @@
 package com.mycompany.flightpass;
 
-public abstract class Tiket {
+import java.io.Serializable;
+
+public abstract class Tiket implements Serializable { 
+    private static final long serialVersionUID = 1L; 
+
     private String kodeBooking;
     private String namaPenumpang;
     private String rute;
     private double hargaDasar;
 
-    private static int totalTiketDibuat = 0;
+    private static int totalTiketDibuat = 0; 
 
     public Tiket(String kodeBooking, String namaPenumpang, String rute, double hargaDasar) {
         this.kodeBooking = kodeBooking;
@@ -21,7 +25,8 @@ public abstract class Tiket {
     public String getNamaPenumpang() { return this.namaPenumpang; }
     public String getRute() { return this.rute; }
     public double getHargaDasar() { return this.hargaDasar; }
-
+    
+    //Setter
     public void setHargaDasar(double hargaDasar) {
         if (hargaDasar >= 0) {
             this.hargaDasar = hargaDasar;
@@ -29,10 +34,9 @@ public abstract class Tiket {
             System.out.println("Error: Harga tiket tidak boleh bernilai negatif!");
         }
     }
-
-    public static int getTotalTiketDibuat() {
-        return totalTiketDibuat;
-    }
+    
+    public static int getTotalTiketDibuat() { return totalTiketDibuat; }
+    public static void setTotalTiketDibuat(int total) { totalTiketDibuat = total; } // Method baru untuk reset counter saat deserialize
 
     public void terapkanDiskon(double persen) {
         if (persen > 0 && persen <= 100) {
@@ -51,9 +55,6 @@ public abstract class Tiket {
         }
     }
 
-    // Method abstract bawaan
     public abstract void tampilkanInfoTiket();
-    
-    // TAMBAHAN MODUL 7: Method abstract baru yang wajib di-override subclass
     public abstract void prosesBoarding();
 }

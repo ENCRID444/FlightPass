@@ -1,0 +1,3 @@
+Boarding: Rere | Tiket: BSN01 (Tokyo)
+Boarding: Rere | Tiket: BUS01 (Tokyo)
+Boarding: Juju | Tiket: ECO04 (Hallstat)

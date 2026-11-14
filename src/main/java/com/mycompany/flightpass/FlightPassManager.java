@@ -1,22 +1,18 @@
 package com.mycompany.flightpass;
 
+import java.io.*; // Import untuk File I/O dan Stream
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Scanner; // Import untuk membaca log
 
 public class FlightPassManager {
     private ArrayList<Tiket> manifest;
-    
-    // AGGREGATION: Induk menampung objek Member yang dibuat dari luar
     private HashMap<String, Member> dataMember; 
-    
-    // COMPOSITION: Induk memiliki komponen internal yang bergantung mutlak
     private RuangTunggu ruangTungguUtama; 
 
     public FlightPassManager() {
         this.manifest = new ArrayList<>();
         this.dataMember = new HashMap<>();
-        
-        // Instansiasi Composition dilakukan secara langsung (menggunakan keyword new) di dalam constructor
         this.ruangTungguUtama = new RuangTunggu("Executive Boarding Lounge", 150); 
     }
 
@@ -67,7 +63,7 @@ public class FlightPassManager {
         throw new TiketTidakDitemukanException("Gagal: Tiket dengan kode '" + kode + "' tidak terdaftar.");
     }
 
-    // ==== METHOD MANAJEMEN MEMBER (AGGREGATION) ====
+    // ==== METHOD MANAJEMEN MEMBER ====
     public void tambahMember(Member m) {
         dataMember.put(m.getIdMember(), m);
         System.out.println("Berhasil menambahkan member!");
@@ -88,8 +84,69 @@ public class FlightPassManager {
         }
     }
 
-    // ==== HELPER METHOD UNTUK ASSOCIATION ====
+    // ==== HELPER METHOD ====
     public Member getMember(String id) { return dataMember.get(id); }
     public Tiket getTiketInt(int index) { return manifest.get(index); }
     public int getJumlahTiket() { return manifest.size(); }
+
+ 
+    // FITUR SERIALIZATION
+    public void simpanDataKeFile() {
+        try {
+            FileOutputStream fileKeluar = new FileOutputStream("data_flightpass.dat");
+            ObjectOutputStream mesinPembeku = new ObjectOutputStream(fileKeluar);
+            
+            // Membekukan seluruh struktur data ArrayList & HashMap sekaligus
+            mesinPembeku.writeObject(this.manifest);
+            mesinPembeku.writeObject(this.dataMember);
+            
+            mesinPembeku.close();
+            System.out.println("-> [SYSTEM LOG] Seluruh data berhasil disimpan (Serialization) ke dalam Harddisk!");
+        } catch (Exception e) {
+            System.out.println("-> [SYSTEM ERROR] Gagal menyimpan data: " + e.getMessage());
+        }
+    }
+
+    // FITUR DESERIALIZATION
+    @SuppressWarnings("unchecked")
+    public void muatDataDariFile() {
+        try {
+            File cekFile = new File("data_flightpass.dat");
+            if (!cekFile.exists()) return; 
+
+            FileInputStream fileMasuk = new FileInputStream(cekFile);
+            ObjectInputStream mesinPembangkit = new ObjectInputStream(fileMasuk);
+            
+            this.manifest = (ArrayList<Tiket>) mesinPembangkit.readObject();
+            this.dataMember = (HashMap<String, Member>) mesinPembangkit.readObject();
+            
+            //Mengatur kembali nilai counter static
+            Tiket.setTotalTiketDibuat(this.manifest.size());
+            
+            mesinPembangkit.close();
+            System.out.println("-> [SYSTEM LOG] Data sistem berhasil dimuat ulang dari penyimpanan.");
+        } catch (Exception e) {
+            System.out.println("-> [SYSTEM ERROR] Gagal memuat data: " + e.getMessage());
+        }
+    }
+
+    // FITUR MEMBACA FILE TEKS (READ)
+    public void bacaLogBoarding() {
+        System.out.println("\n--- Riwayat Log Boarding Member ---");
+        try {
+            File fileLog = new File("log_boarding.txt");
+            if (!fileLog.exists()) {
+                System.out.println("Belum ada log boarding.");
+                return;
+            }
+            
+            Scanner mesinBaca = new Scanner(fileLog);
+            while (mesinBaca.hasNextLine()) {
+                System.out.println(mesinBaca.nextLine());
+            }
+            mesinBaca.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("Gagal membuka file log.");
+        }
+    }
 }
