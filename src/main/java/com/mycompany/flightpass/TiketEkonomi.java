@@ -25,4 +25,9 @@ public class TiketEkonomi extends Tiket implements DapatDiRefund {
     public void prosesRefund() {
         System.out.println("-> [Refund] Tiket ekonomi dikenakan potongan biaya refund 50%.");
     }
+    
+    @Override
+    public String getInfoTeks() {
+    return "[Ekonomi]     " + super.getInfoTeks();
+    }
 }

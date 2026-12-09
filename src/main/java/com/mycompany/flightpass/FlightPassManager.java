@@ -149,4 +149,43 @@ public class FlightPassManager {
             System.out.println("Gagal membuka file log.");
         }
     }
+    
+    public int getJumlahMember() {
+        return this.dataMember.size();
+    }
+
+    public String getSemuaManifestTeks() {
+        if (manifest.isEmpty()) {
+            return "Belum ada data tiket yang tersimpan di sistem.";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < manifest.size(); i++) {
+            sb.append(i + 1).append(". ")
+              .append(manifest.get(i).getInfoTeks())
+              .append("\n");
+        }
+        return sb.toString();
+    }
+
+    public String cariTiketLiveTeks(String kataKunci) {
+        if (kataKunci == null || kataKunci.trim().isEmpty()) {
+            return getSemuaManifestTeks();
+        }
+        StringBuilder sb = new StringBuilder();
+        String key = kataKunci.trim().toLowerCase();
+        int nomor = 1;
+        for (Tiket t : manifest) {
+            if (t.getKodeBooking().toLowerCase().contains(key)
+                    || t.getNamaPenumpang().toLowerCase().contains(key)
+                    || t.getRute().toLowerCase().contains(key)) {
+                sb.append(nomor++).append(". ")
+                  .append(t.getInfoTeks())
+                  .append("\n");
+            }
+        }
+        if (sb.length() == 0) {
+            return "Tidak ditemukan tiket dengan kata kunci: \"" + kataKunci + "\"";
+        }
+        return sb.toString();
+    }
 }

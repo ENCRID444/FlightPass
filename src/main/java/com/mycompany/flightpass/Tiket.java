@@ -57,4 +57,9 @@ public abstract class Tiket implements Serializable {
 
     public abstract void tampilkanInfoTiket();
     public abstract void prosesBoarding();
+    
+    public String getInfoTeks() {
+        return String.format("Kode: %-6s | Penumpang: %-15s | Rute: %-10s | Harga: Rp%.0f",
+                this.kodeBooking, this.namaPenumpang, this.rute, this.hargaDasar);
+    }
 }

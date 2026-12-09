@@ -23,4 +23,9 @@ public class TiketFirstClass extends Tiket implements DapatFasilitasVIP {
     public void nikmatiFasilitas() {
         System.out.println("-> [VIP] Mendapatkan layanan kabin private suite dan menu makanan dari chef Michelin Star.");
     }
+    
+    @Override
+    public String getInfoTeks() {
+    return "[First Class] " + super.getInfoTeks();
+    }
 }

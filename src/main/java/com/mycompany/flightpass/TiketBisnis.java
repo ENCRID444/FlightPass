@@ -32,4 +32,9 @@ public class TiketBisnis extends Tiket implements DapatDiRefund, DapatFasilitasV
             System.out.println("-> [VIP] Penumpang diarahkan ke ruang Executive Lounge sambil menunggu penerbangan.");
         }
     }
+    
+    @Override
+    public String getInfoTeks() {
+    return "[Bisnis]      " + super.getInfoTeks();
+    }
 }
