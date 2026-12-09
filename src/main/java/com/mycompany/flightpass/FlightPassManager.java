@@ -9,6 +9,7 @@ public class FlightPassManager {
     private ArrayList<Tiket> manifest;
     private HashMap<String, Member> dataMember; 
     private RuangTunggu ruangTungguUtama; 
+    private String namaMaskapai = "FlightPass Airlines";
 
     public FlightPassManager() {
         this.manifest = new ArrayList<>();
@@ -187,5 +188,31 @@ public class FlightPassManager {
             return "Tidak ditemukan tiket dengan kata kunci: \"" + kataKunci + "\"";
         }
         return sb.toString();
+    }
+    
+// TAMBAHAN MODUL 14: METHOD HELPER VALIDASI, HAPUS & DIALOG GUI ======
+
+    public String getNamaMaskapai() { return namaMaskapai; }
+    public void setNamaMaskapai(String namaMaskapai) { this.namaMaskapai = namaMaskapai; }
+
+    public boolean isKodeTerdaftar(String kode) {
+        for (Tiket t : manifest) {
+            if (t.getKodeBooking().equalsIgnoreCase(kode.trim())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public ArrayList<Tiket> getDaftarManifest() {
+        return this.manifest;
+    }
+
+    public void hapusTiket(int index) {
+        if (index < 0 || index >= manifest.size()) {
+            throw new IndexOutOfBoundsException("Indeks tiket tidak valid.");
+        }
+        manifest.remove(index);
+        Tiket.setTotalTiketDibuat(manifest.size());
     }
 }

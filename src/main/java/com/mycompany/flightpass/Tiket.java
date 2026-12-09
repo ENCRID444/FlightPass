@@ -1,6 +1,7 @@
 package com.mycompany.flightpass;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 public abstract class Tiket implements Serializable { 
     private static final long serialVersionUID = 1L; 
@@ -11,7 +12,10 @@ public abstract class Tiket implements Serializable {
     private double hargaDasar;
 
     private static int totalTiketDibuat = 0; 
-
+    private LocalDate tanggalTerbang;
+    private String catatan = "-";
+    private boolean asuransi = false;
+    
     public Tiket(String kodeBooking, String namaPenumpang, String rute, double hargaDasar) {
         this.kodeBooking = kodeBooking;
         this.namaPenumpang = namaPenumpang;
@@ -61,5 +65,24 @@ public abstract class Tiket implements Serializable {
     public String getInfoTeks() {
         return String.format("Kode: %-6s | Penumpang: %-15s | Rute: %-10s | Harga: Rp%.0f",
                 this.kodeBooking, this.namaPenumpang, this.rute, this.hargaDasar);
+    }
+    
+    // TAMBAHAN MODUL 14: GETTER, SETTER & DETAIL LENGKAP ====
+    public LocalDate getTanggalTerbang() { return tanggalTerbang; }
+    public void setTanggalTerbang(LocalDate tanggalTerbang) { this.tanggalTerbang = tanggalTerbang; }
+
+    public String getCatatan() { return (catatan == null || catatan.isBlank()) ? "-" : catatan; }
+    public void setCatatan(String catatan) { this.catatan = catatan; }
+
+    public boolean isAsuransi() { return asuransi; }
+    public void setAsuransi(boolean asuransi) { this.asuransi = asuransi; }
+
+    public String getDetailLengkap() {
+        String tgl = (tanggalTerbang != null) ? tanggalTerbang.toString() : "-";
+        String statusAsuransi = asuransi ? "Termasuk Asuransi Perjalanan" : "Tanpa Asuransi";
+        return getInfoTeks()
+                + "\nTanggal Terbang : " + tgl
+                + "\nAsuransi        : " + statusAsuransi
+                + "\nCatatan Khusus  : " + getCatatan();
     }
 }
